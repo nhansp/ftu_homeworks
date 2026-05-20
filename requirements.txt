@@ -1,0 +1,12 @@
+torch>=2.1
+transformers>=4.40
+datasets>=2.18
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+pyvi==0.1.1
+sentencepiece>=0.2
+accelerate>=0.27
+tqdm
