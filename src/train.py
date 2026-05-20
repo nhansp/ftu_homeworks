@@ -11,9 +11,20 @@ import numpy as np
 import pandas as pd
 import torch
 from datasets import Dataset
+import inspect
+
 from transformers import (
     DataCollatorWithPadding,
+    Trainer,
     TrainingArguments,
+)
+
+# transformers 4.46 renamed the ``tokenizer`` keyword to ``processing_class``.
+# Detect which one the installed version accepts so the code works on both.
+_TRAINER_TOKENIZER_KW = (
+    "processing_class"
+    if "processing_class" in inspect.signature(Trainer.__init__).parameters
+    else "tokenizer"
 )
 
 from .data import NUM_LABELS, Splits
@@ -119,17 +130,18 @@ def train_one(cfg: ExperimentConfig, splits: Splits) -> dict:
         dataloader_num_workers=2,
     )
 
-    trainer = WeightedTrainer(
-        model=model,
-        args=args,
-        train_dataset=train_ds,
-        eval_dataset=dev_ds,
-        data_collator=collator,
-        tokenizer=tokenizer,
-        compute_metrics=compute_metrics,
-        class_weights=class_weights,
-        focal_loss=focal_loss,
-    )
+    trainer_kwargs = {
+        "model": model,
+        "args": args,
+        "train_dataset": train_ds,
+        "eval_dataset": dev_ds,
+        "data_collator": collator,
+        _TRAINER_TOKENIZER_KW: tokenizer,
+        "compute_metrics": compute_metrics,
+        "class_weights": class_weights,
+        "focal_loss": focal_loss,
+    }
+    trainer = WeightedTrainer(**trainer_kwargs)
 
     trainer.train()
 
