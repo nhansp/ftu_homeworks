@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import inspect
+
 import torch
 from torch import nn
 from transformers import (
@@ -12,6 +14,10 @@ from transformers import (
 
 from .data import NUM_LABELS, SENTIMENT_NAMES
 from .losses import FocalLoss
+
+# transformers 4.46 renamed the Trainer ``tokenizer`` keyword to ``processing_class``.
+_TRAINER_INIT_PARAMS = set(inspect.signature(Trainer.__init__).parameters)
+_USE_PROCESSING_CLASS = "processing_class" in _TRAINER_INIT_PARAMS and "tokenizer" not in _TRAINER_INIT_PARAMS
 
 
 def build_model(model_name: str = "vinai/phobert-base-v2"):
@@ -43,6 +49,12 @@ class WeightedTrainer(Trainer):
         focal_loss: FocalLoss | None = None,
         **kwargs,
     ):
+        # Bridge the transformers 4.46 rename. If the caller passed ``tokenizer``
+        # but the installed Trainer wants ``processing_class``, translate it.
+        if _USE_PROCESSING_CLASS and "tokenizer" in kwargs:
+            kwargs["processing_class"] = kwargs.pop("tokenizer")
+        elif not _USE_PROCESSING_CLASS and "processing_class" in kwargs:
+            kwargs["tokenizer"] = kwargs.pop("processing_class")
         super().__init__(*args, **kwargs)
         self._class_weights = class_weights
         self._focal_loss = focal_loss
