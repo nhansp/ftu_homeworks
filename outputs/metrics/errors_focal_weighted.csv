@@ -1,0 +1,31 @@
+text,true,pred,pred_prob
+tính điểm thi đua các nhóm .,positive,neutral,0.9247355461120605
+em xin cám ơn !,positive,neutral,0.9209368824958801
+sự tận tình .,neutral,positive,0.9202823042869568
+không có điều gì không hài lòng .,positive,neutral,0.9191426634788513
+giáo viên truyền đạt kinh nghiệm thực tế nhiều .,neutral,positive,0.9163494110107422
+cô cho em 10 điểm thực hành colonlove .,neutral,positive,0.9161149263381958
+giảng dạy thực tế .,neutral,positive,0.9156390428543091
+slide bài giảng chưa được đưa lên .,positive,negative,0.9099982976913452
+trong trường macbook thầy số hai thì không có máy nào số một .,positive,negative,0.9086819291114807
+"dạy liên hệ thực tế , giảng dễ hiểu .",negative,positive,0.9085066318511963
+nói dễ nghe .,neutral,positive,0.9083408713340759
+"giảng viên thực hành nhiều bài thực hành trực quan , giảng dễ hiểu .",negative,positive,0.9075348973274231
+"nghiêm khắc trong khi dạy , kiến thức chuyên ngành cao .",negative,positive,0.905886709690094
+"ví dụ phù hợp với nội dung kiến thức , hướng dẫn chi tiết .",neutral,positive,0.9052883386611938
+bài tập và hướng dẫn giải bài tập trên lớp .,neutral,positive,0.9048295021057129
+lắng nghe cách giải quyết vấn đề của sinh viên .,neutral,positive,0.9040594100952148
+thuyết trình thường xuyên .,negative,neutral,0.9038265943527222
+"thầy giảng nhiệt tình , sát trọng tâm , dễ hiểu , mong thầy kỳ sau sẽ dạy môn xác xuất thống kê .",neutral,positive,0.9025771617889404
+em thấy thầy giảng hơi bị buồn ngủ .,positive,negative,0.8996317386627197
+"bài tập thầy cho quá khó , nhưng không sao đề ra như vậy mới nâng cao trình độ của tụi em .",positive,negative,0.8980602025985718
+cách tính điểm chi tiết .,negative,positive,0.8978176116943359
+thuyết trình trước lớp bằng tiếng anh theo chủ đề .,positive,neutral,0.897741436958313
+thay vì đưa bài ra rồi bảo các bạn nộp kết quả .,neutral,negative,0.894589900970459
+còn điều không thích nhất vẫn giống cái kia thôi .,negative,neutral,0.8923301100730896
+đó là một động lực rất lớn để tụi em hoàn thành hết tất cả bài tập của thầy .,neutral,positive,0.8919325470924377
+"dạy dễ hiểu , không bị rối .",negative,positive,0.8916780948638916
+cầu kỳ .,neutral,negative,0.8889053463935852
+dạy tương đối đầy đủ chương trình .,neutral,positive,0.8885394930839539
+làm bài giảng sinh động .,negative,positive,0.8871800899505615
+chô tiếng việt giống như là copy nguyên văn từ google dịch vậy .,neutral,negative,0.8870392441749573
